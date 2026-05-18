@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<meta name="author" content="PhD. Raúl Aguilar-Elena (GPRL, Universidad Internacional de Valencia)" />
+<meta name="author" content="Ana Delgado-García (Universidad de Salamanca)" />
+
+<meta name="date" content="2026-05-12" />
+
+<title>ORISMA: Mapping Occupational Risk Evidence in Metal Additive Manufacturing</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">ORISMA: Mapping Occupational Risk Evidence
+in Metal Additive Manufacturing</h1>
+<h4 class="author">PhD. Raúl Aguilar-Elena (GPRL, Universidad
+Internacional de Valencia)</h4>
+<h4 class="author">Ana Delgado-García (Universidad de Salamanca)</h4>
+<h4 class="date">2026-05-12</h4>
+
+
+<div id="TOC">
+<ul>
+<li><a href="#introduction" id="toc-introduction"><span class="toc-section-number">1</span> Introduction</a>
+<ul>
+<li><a href="#what-orisma-does" id="toc-what-orisma-does"><span class="toc-section-number">1.1</span> What ORISMA does</a></li>
+<li><a href="#installation" id="toc-installation"><span class="toc-section-number">1.2</span> Installation</a></li>
+</ul></li>
+<li><a href="#the-three-line-workflow" id="toc-the-three-line-workflow"><span class="toc-section-number">2</span> The three-line workflow</a></li>
+<li><a href="#step-1-loading-and-deduplication" id="toc-step-1-loading-and-deduplication"><span class="toc-section-number">3</span> Step 1: Loading and
+deduplication</a>
+<ul>
+<li><a href="#loading-references" id="toc-loading-references"><span class="toc-section-number">3.1</span> Loading references</a></li>
+<li><a href="#deduplication" id="toc-deduplication"><span class="toc-section-number">3.2</span> Deduplication</a></li>
+</ul></li>
+<li><a href="#step-2-risk-category-extraction" id="toc-step-2-risk-category-extraction"><span class="toc-section-number">4</span> Step 2: Risk category extraction</a>
+<ul>
+<li><a href="#the-orisma-dictionary" id="toc-the-orisma-dictionary"><span class="toc-section-number">4.1</span> The ORISMA dictionary</a></li>
+<li><a href="#extraction-results" id="toc-extraction-results"><span class="toc-section-number">4.2</span> Extraction results</a></li>
+</ul></li>
+<li><a href="#step-3-the-three-original-orisma-indicators" id="toc-step-3-the-three-original-orisma-indicators"><span class="toc-section-number">5</span> Step 3: The three original ORISMA
+indicators</a>
+<ul>
+<li><a href="#worker-risk-disconnection-index-wrdi" id="toc-worker-risk-disconnection-index-wrdi"><span class="toc-section-number">5.1</span> Worker-Risk Disconnection Index
+(WRDI)</a></li>
+<li><a href="#risk-category-saturation-index-rcs" id="toc-risk-category-saturation-index-rcs"><span class="toc-section-number">5.2</span> Risk Category Saturation Index
+(RCS)</a></li>
+<li><a href="#material-gap-profile-mgp" id="toc-material-gap-profile-mgp"><span class="toc-section-number">5.3</span> Material-Gap Profile
+(MGP)</a></li>
+</ul></li>
+<li><a href="#step-4-automatic-dimension-detection" id="toc-step-4-automatic-dimension-detection"><span class="toc-section-number">6</span> Step 4: Automatic dimension
+detection</a></li>
+<li><a href="#step-5-preventive-intelligence-indicators" id="toc-step-5-preventive-intelligence-indicators"><span class="toc-section-number">7</span> Step 5: Preventive intelligence
+indicators</a>
+<ul>
+<li><a href="#abstract-sufficiency-score-ass" id="toc-abstract-sufficiency-score-ass"><span class="toc-section-number">7.1</span> Abstract Sufficiency Score
+(ASS)</a></li>
+<li><a href="#bridge-article-detection" id="toc-bridge-article-detection"><span class="toc-section-number">7.2</span> Bridge article detection</a></li>
+<li><a href="#priority-reading-ranking" id="toc-priority-reading-ranking"><span class="toc-section-number">7.3</span> Priority reading ranking</a></li>
+</ul></li>
+<li><a href="#step-6-practitioner-outputs" id="toc-step-6-practitioner-outputs"><span class="toc-section-number">8</span> Step 6: Practitioner outputs</a>
+<ul>
+<li><a href="#risk-sheet" id="toc-risk-sheet"><span class="toc-section-number">8.1</span> Risk sheet</a></li>
+<li><a href="#guided-extraction-matrix" id="toc-guided-extraction-matrix"><span class="toc-section-number">8.2</span> Guided extraction matrix</a></li>
+</ul></li>
+<li><a href="#step-7-validation" id="toc-step-7-validation"><span class="toc-section-number">9</span> Step 7: Validation</a></li>
+<li><a href="#summary-of-results" id="toc-summary-of-results"><span class="toc-section-number">10</span> Summary of results</a></li>
+<li><a href="#session-information" id="toc-session-information"><span class="toc-section-number">11</span> Session information</a></li>
+<li><a href="#references" id="toc-references"><span class="toc-section-number">12</span> References</a></li>
+</ul>
+</div>
+
+<div id="introduction" class="section level1" number="1">
+<h1><span class="header-section-number">1</span> Introduction</h1>
+<p>Metal additive manufacturing (AM) – commonly known as 3D metal
+printing – represents one of the most rapidly expanding advanced
+manufacturing technologies of the 21st century. Its occupational health
+implications are still poorly understood, partly because the scientific
+literature is growing faster than the capacity of occupational health
+professionals to synthesise and apply it.</p>
+<p><code>orisma</code> (<strong>O</strong>ccupational
+<strong>R</strong>isk <strong>I</strong>ntegrated
+<strong>S</strong>ystematic <strong>M</strong>apping and
+<strong>A</strong>nalysis) addresses this gap by automating the complete
+pipeline from raw bibliographic exports to actionable risk intelligence
+– in a single function call.</p>
+<p>This vignette demonstrates the full ORISMA workflow using a
+systematic corpus of 184 records (114 unique after deduplication)
+retrieved from Web of Science and Scopus on the topic of occupational
+health and safety in metal additive manufacturing (2015-2026).</p>
+<div id="what-orisma-does" class="section level2" number="1.1">
+<h2><span class="header-section-number">1.1</span> What ORISMA does</h2>
+<p>ORISMA automates seven analytical steps:</p>
+<ol style="list-style-type: decimal">
+<li><strong>Ingestion</strong> – reads RIS/BibTeX/CSV files from
+multiple databases</li>
+<li><strong>Deduplication</strong> – three-step pipeline (DOI + title +
+fuzzy matching)</li>
+<li><strong>Risk extraction</strong> – dictionary-based classification
+into 58 normative categories</li>
+<li><strong>Bibliometric analysis</strong> – computes WRDI, RCS, and MGP
+indicators</li>
+<li><strong>Dimension detection</strong> – automatic discovery of
+normative blocks (A-F)</li>
+<li><strong>Preventive intelligence</strong> – Abstract Sufficiency
+Score (ASS) and bridge article detection</li>
+<li><strong>Report generation</strong> – bilingual HTML reports, risk
+sheets, extraction matrices</li>
+</ol>
+</div>
+<div id="installation" class="section level2" number="1.2">
+<h2><span class="header-section-number">1.2</span> Installation</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="co"># From CRAN</span></span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">&quot;orisma&quot;</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a><span class="co"># Development version</span></span>
+<span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">&quot;Aguilar-Elena/orisma&quot;</span>)</span></code></pre></div>
+<hr />
+</div>
+</div>
+<div id="the-three-line-workflow" class="section level1" number="2">
+<h1><span class="header-section-number">2</span> The three-line
+workflow</h1>
+<p>The entire analysis pipeline runs in three lines of R:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="fu">library</span>(orisma)</span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a>refs   <span class="ot">&lt;-</span> <span class="fu">orm_load</span>(<span class="st">&quot;path/to/ris/files/&quot;</span>)</span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a>result <span class="ot">&lt;-</span> <span class="fu">orm_run</span>(refs, <span class="at">topic =</span> <span class="st">&quot;Metal additive manufacturing - OHS&quot;</span>)</span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a><span class="fu">orm_report</span>(result, <span class="at">lang =</span> <span class="st">&quot;en&quot;</span>, <span class="at">out_dir =</span> <span class="st">&quot;my_outputs/&quot;</span>)</span></code></pre></div>
+<p>The remainder of this vignette unpacks what happens inside each step
+and interprets the results from the metal AM corpus.</p>
+<hr />
+</div>
+<div id="step-1-loading-and-deduplication" class="section level1" number="3">
+<h1><span class="header-section-number">3</span> Step 1: Loading and
+deduplication</h1>
+<div id="loading-references" class="section level2" number="3.1">
+<h2><span class="header-section-number">3.1</span> Loading
+references</h2>
+<p><code>orm_load()</code> reads all RIS, BibTeX, and CSV files from a
+folder, detects the source database automatically, and returns a
+standardised <code>orisma_refs</code> object.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="fu">library</span>(orisma)</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a>refs <span class="ot">&lt;-</span> <span class="fu">orm_load</span>(</span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a>  <span class="at">path =</span> <span class="st">&quot;path/to/ris/files/&quot;</span>,</span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a>  <span class="at">lang =</span> <span class="st">&quot;en&quot;</span></span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a>)</span></code></pre></div>
+<p>In the metal AM corpus, two files were loaded:</p>
+<ul>
+<li><code>Wos.ris</code> – 73 records from Web of Science</li>
+<li><code>scopusris.ris</code> – 111 records from Scopus</li>
+<li><strong>Total: 184 records identified</strong></li>
+</ul>
+</div>
+<div id="deduplication" class="section level2" number="3.2">
+<h2><span class="header-section-number">3.2</span> Deduplication</h2>
+<p><code>orm_dedup()</code> runs a three-step deduplication
+pipeline:</p>
+<ol style="list-style-type: decimal">
+<li><strong>Exact DOI match</strong> – records with identical DOIs are
+deduplicated</li>
+<li><strong>Normalised title match</strong> – titles are lowercased,
+stripped of punctuation, and matched exactly</li>
+<li><strong>Fuzzy match</strong> – remaining potential duplicates are
+identified using Levenshtein distance with a configurable threshold
+(default: 0.90 similarity)</li>
+</ol>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="co"># Deduplication runs automatically inside orm_run()</span></span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a><span class="co"># but can be called independently:</span></span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a>deduped <span class="ot">&lt;-</span> <span class="fu">orm_dedup</span>(refs, <span class="at">fuzzy_threshold =</span> <span class="fl">0.90</span>, <span class="at">verbose =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
+<p><strong>Result for the metal AM corpus:</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Duplicates removed</th>
+<th>Records remaining</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Exact DOI</td>
+<td>70</td>
+<td>114</td>
+</tr>
+<tr class="even">
+<td>Normalised title</td>
+<td>0</td>
+<td>114</td>
+</tr>
+<tr class="odd">
+<td>Fuzzy match</td>
+<td>0</td>
+<td>114</td>
+</tr>
+</tbody>
+</table>
+<p><strong>70 duplicates (38.0%)</strong> were removed, yielding
+<strong>114 unique records</strong>. The high overlap between WoS and
+Scopus confirms the importance of multi-database deduplication in
+systematic reviews of this topic.</p>
+<hr />
+</div>
+</div>
+<div id="step-2-risk-category-extraction" class="section level1" number="4">
+<h1><span class="header-section-number">4</span> Step 2: Risk category
+extraction</h1>
+<div id="the-orisma-dictionary" class="section level2" number="4.1">
+<h2><span class="header-section-number">4.1</span> The ORISMA
+dictionary</h2>
+<p>Risk categories are extracted using a built-in normative dictionary
+of <strong>58 categories</strong> organised in six blocks anchored in
+ISO 45001:2018, INSST, NIOSH, and EU-OSHA:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a>dict <span class="ot">&lt;-</span> <span class="fu">orm_dict</span>()</span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a><span class="fu">orm_dict_categories</span>(dict)</span></code></pre></div>
+<table>
+<thead>
+<tr class="header">
+<th>Block</th>
+<th>Categories</th>
+<th>Normative anchors</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A – Safety at work</td>
+<td>18</td>
+<td>INSST / ISO 45001</td>
+</tr>
+<tr class="even">
+<td>B – Industrial hygiene</td>
+<td>8</td>
+<td>INSST / NIOSH</td>
+</tr>
+<tr class="odd">
+<td>C – Ergonomics</td>
+<td>8</td>
+<td>INSST / ISO 45001</td>
+</tr>
+<tr class="even">
+<td>D – Psychosociology</td>
+<td>11</td>
+<td>INSST / ISO 45001</td>
+</tr>
+<tr class="odd">
+<td>E – Biological hazards</td>
+<td>5</td>
+<td>EU-OSHA / NIOSH</td>
+</tr>
+<tr class="even">
+<td>F – Emerging technologies</td>
+<td>8</td>
+<td>EU-OSHA 2024-2026</td>
+</tr>
+</tbody>
+</table>
+<p>The dictionary can be extended for any domain:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a><span class="co"># Add terms to an existing category</span></span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>dict <span class="ot">&lt;-</span> <span class="fu">orm_dict_add_terms</span>(dict, <span class="st">&quot;nanomaterials&quot;</span>,</span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a>                           <span class="fu">c</span>(<span class="st">&quot;nano-aerosol&quot;</span>, <span class="st">&quot;NOAA particle&quot;</span>))</span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a></span>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a><span class="co"># Add a completely new category</span></span>
+<span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a>dict <span class="ot">&lt;-</span> <span class="fu">orm_dict_add_category</span>(dict,</span>
+<span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a>  <span class="at">key      =</span> <span class="st">&quot;laser_safety&quot;</span>,</span>
+<span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a>  <span class="at">label_en =</span> <span class="st">&quot;Laser safety in AM processes&quot;</span>,</span>
+<span id="cb6-9"><a href="#cb6-9" tabindex="-1"></a>  <span class="at">label_es =</span> <span class="st">&quot;Seguridad laser en procesos AM&quot;</span>,</span>
+<span id="cb6-10"><a href="#cb6-10" tabindex="-1"></a>  <span class="at">terms    =</span> <span class="fu">c</span>(<span class="st">&quot;laser safety&quot;</span>, <span class="st">&quot;laser hazard&quot;</span>, <span class="st">&quot;laser exposure&quot;</span>)</span>
+<span id="cb6-11"><a href="#cb6-11" tabindex="-1"></a>)</span></code></pre></div>
+</div>
+<div id="extraction-results" class="section level2" number="4.2">
+<h2><span class="header-section-number">4.2</span> Extraction
+results</h2>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a>mx <span class="ot">&lt;-</span> <span class="fu">orm_extract</span>(deduped, <span class="at">dict =</span> dict,</span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a>                  <span class="at">fields  =</span> <span class="fu">c</span>(<span class="st">&quot;title&quot;</span>, <span class="st">&quot;abstract&quot;</span>, <span class="st">&quot;keywords&quot;</span>),</span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a>                  <span class="at">verbose =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a><span class="fu">print</span>(mx)</span></code></pre></div>
+<p><strong>22 of 58 categories</strong> were detected in the metal AM
+corpus. The top five by frequency:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Category</th>
+<th>N records</th>
+<th>%</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Additive manufacturing and 3D printing</td>
+<td>113</td>
+<td>99.1%</td>
+</tr>
+<tr class="even">
+<td>Exposure to hazardous chemical agents</td>
+<td>61</td>
+<td>53.5%</td>
+</tr>
+<tr class="odd">
+<td>Nanomaterials and nanotechnology</td>
+<td>28</td>
+<td>24.6%</td>
+</tr>
+<tr class="even">
+<td>Exposure to carcinogens, mutagens, reprotoxics (CMR)</td>
+<td>15</td>
+<td>13.2%</td>
+</tr>
+<tr class="odd">
+<td>Exposure to ionising radiation</td>
+<td>10</td>
+<td>8.8%</td>
+</tr>
+</tbody>
+</table>
+<p>Note that “Additive manufacturing and 3D printing” (Block F)
+dominates the corpus – this is the <strong>technological
+context</strong> of the corpus, not a risk category per se. ORISMA’s
+<code>orm_priority()</code> function automatically separates context
+categories from risk categories.</p>
+<hr />
+</div>
+</div>
+<div id="step-3-the-three-original-orisma-indicators" class="section level1" number="5">
+<h1><span class="header-section-number">5</span> Step 3: The three
+original ORISMA indicators</h1>
+<div id="worker-risk-disconnection-index-wrdi" class="section level2" number="5.1">
+<h2><span class="header-section-number">5.1</span> Worker-Risk
+Disconnection Index (WRDI)</h2>
+<p>The WRDI measures the proportion of studies characterising an
+occupational risk <strong>without</strong> including direct worker
+exposure data. It is computed at both the category level and
+globally.</p>
+<p><span class="math display">\[WRDI_c = 1 -
+\frac{N_{workers,c}}{N_{total,c}}\]</span></p>
+<p>where <span class="math inline">\(N_{workers,c}\)</span> is the
+number of studies in category <span class="math inline">\(c\)</span>
+that include worker exposure terms (e.g. “worker exposure”, “breathing
+zone”, “personal sampling”, “field study”) and <span class="math inline">\(N_{total,c}\)</span> is the total number of
+studies.</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a>result <span class="ot">&lt;-</span> <span class="fu">orm_run</span>(refs, <span class="at">topic =</span> <span class="st">&quot;Metal additive manufacturing - OHS&quot;</span>)</span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Global WRDI:&quot;</span>, result<span class="sc">$</span>WRDI_global, <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<p><strong>Global WRDI = 0.6053</strong> for the metal AM corpus. This
+means that <strong>60.5% of studies</strong> characterise occupational
+risks without including direct worker exposure data. The literature is
+predominantly technical – characterising emissions, particles, and
+processes in controlled settings – without measuring what workers
+actually breathe or absorb.</p>
+<p>WRDI by category reveals important heterogeneity:</p>
+<table>
+<colgroup>
+<col width="32%" />
+<col width="19%" />
+<col width="48%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Category</th>
+<th>WRDI</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Indoor air quality</td>
+<td>0.22</td>
+<td>Best connected to workers</td>
+</tr>
+<tr class="even">
+<td>Exposure to ionising radiation</td>
+<td>0.30</td>
+<td>Good worker data</td>
+</tr>
+<tr class="odd">
+<td>Exposure to hazardous chemical agents</td>
+<td>0.34</td>
+<td>Moderate</td>
+</tr>
+<tr class="even">
+<td>Nanomaterials and nanotechnology</td>
+<td>0.39</td>
+<td>Moderate</td>
+</tr>
+<tr class="odd">
+<td>Biological hazard - Bacteria</td>
+<td>1.00</td>
+<td>No worker data at all</td>
+</tr>
+<tr class="even">
+<td>Artificial intelligence and autonomous systems</td>
+<td>1.00</td>
+<td>No worker data</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="risk-category-saturation-index-rcs" class="section level2" number="5.2">
+<h2><span class="header-section-number">5.2</span> Risk Category
+Saturation Index (RCS)</h2>
+<p>The RCS measures the relative dominance of each risk category
+compared to a hypothetical uniform distribution:</p>
+<p><span class="math display">\[RCS_c = \frac{N_c \cdot
+K}{N_{total}}\]</span></p>
+<p>where <span class="math inline">\(K\)</span> = 58 categories. RCS
+&gt; 1 indicates over-representation; RCS &lt; 1 indicates
+under-representation.</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a>ind <span class="ot">&lt;-</span> result<span class="sc">$</span>indicators[result<span class="sc">$</span>indicators<span class="sc">$</span>n_records <span class="sc">&gt;</span> <span class="dv">0</span>, ]</span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a>ind[<span class="fu">order</span>(<span class="sc">-</span>ind<span class="sc">$</span>RCS), <span class="fu">c</span>(<span class="st">&quot;label&quot;</span>, <span class="st">&quot;n_records&quot;</span>, <span class="st">&quot;RCS&quot;</span>)]</span></code></pre></div>
+<p>The metal AM corpus shows extreme saturation:</p>
+<ul>
+<li><strong>Additive manufacturing and 3D printing: RCS = 24.1</strong>
+– massively over-represented (the dominant topic of the corpus)</li>
+<li><strong>Exposure to hazardous chemical agents: RCS = 13.0</strong> –
+strongly over-represented</li>
+<li><strong>Most other categories: RCS &lt; 1</strong> –
+under-represented or absent</li>
+</ul>
+<p>This pattern confirms that the literature has concentrated on
+chemical emissions while largely ignoring safety, ergonomic,
+psychosocial, and biological risks.</p>
+</div>
+<div id="material-gap-profile-mgp" class="section level2" number="5.3">
+<h2><span class="header-section-number">5.3</span> Material-Gap Profile
+(MGP)</h2>
+<p>The MGP identifies materials that are hazardous but understudied:</p>
+<p><span class="math display">\[MGP_m =
+\frac{hazard\_proxy_m}{coverage_m}\]</span></p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a><span class="fu">print</span>(result<span class="sc">$</span>MGP)</span></code></pre></div>
+<table>
+<thead>
+<tr class="header">
+<th>Material</th>
+<th>Coverage</th>
+<th>Hazard proxy</th>
+<th>MGP</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Titanium</td>
+<td>2.9%</td>
+<td>1.33</td>
+<td><strong>45.3</strong></td>
+</tr>
+<tr class="even">
+<td>Aluminium</td>
+<td>8.8%</td>
+<td>1.11</td>
+<td>12.6</td>
+</tr>
+<tr class="odd">
+<td>Nickel/Inconel</td>
+<td>8.8%</td>
+<td>0.89</td>
+<td>10.1</td>
+</tr>
+<tr class="even">
+<td>Steel</td>
+<td>17.6%</td>
+<td>1.33</td>
+<td>7.6</td>
+</tr>
+<tr class="odd">
+<td>Others/Mixed</td>
+<td>61.8%</td>
+<td>0.89</td>
+<td>1.4</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Titanium has the highest MGP (45.3)</strong>. Despite its
+known carcinogenic and respiratory hazard potential, it appears in only
+2.9% of corpus studies. This represents the most critical material gap
+in the field.</p>
+<hr />
+</div>
+</div>
+<div id="step-4-automatic-dimension-detection" class="section level1" number="6">
+<h1><span class="header-section-number">6</span> Step 4: Automatic
+dimension detection</h1>
+<p><code>orm_autodim()</code> automatically discovers the normative
+blocks present in the corpus without any user configuration. In “blocks”
+mode (default), it uses the six normative blocks (A-F) as
+dimensions:</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a>dims <span class="ot">&lt;-</span> <span class="fu">orm_autodim</span>(result<span class="sc">$</span>mx, <span class="at">method =</span> <span class="st">&quot;blocks&quot;</span>, <span class="at">verbose =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a><span class="fu">print</span>(dims)</span></code></pre></div>
+<p>For the metal AM corpus, all six blocks are present, with Block F
+(Emerging technologies) dominating (n=113) followed by Block B
+(Industrial hygiene, n=66).</p>
+<p><code>orm_dim_matrix()</code> then builds a risk category x normative
+block cross-matrix, visualised as a hierarchical clustered heatmap:</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a>mat <span class="ot">&lt;-</span> <span class="fu">orm_dim_matrix</span>(result, dims,</span>
+<span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a>                      <span class="at">out_dir =</span> <span class="st">&quot;outputs/plots/&quot;</span>,</span>
+<span id="cb12-3"><a href="#cb12-3" tabindex="-1"></a>                      <span class="at">lang    =</span> <span class="st">&quot;en&quot;</span>)</span></code></pre></div>
+<p>The heatmap reveals that most studies addressing chemical agents
+(Block B) also address the AM technology context (Block F), while safety
+risks (Block A) are largely absent from the literature.</p>
+<hr />
+</div>
+<div id="step-5-preventive-intelligence-indicators" class="section level1" number="7">
+<h1><span class="header-section-number">7</span> Step 5: Preventive
+intelligence indicators</h1>
+<div id="abstract-sufficiency-score-ass" class="section level2" number="7.1">
+<h2><span class="header-section-number">7.1</span> Abstract Sufficiency
+Score (ASS)</h2>
+<p>The ASS is a cumulative 0-5 index of preventive informativeness:</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a>mx  <span class="ot">&lt;-</span> <span class="fu">orm_ass</span>(result<span class="sc">$</span>mx, <span class="at">verbose =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a><span class="fu">orm_ass_plot</span>(mx, <span class="at">lang =</span> <span class="st">&quot;en&quot;</span>)</span></code></pre></div>
+<p><strong>Distribution for the metal AM corpus (N=114):</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Level</th>
+<th>N</th>
+<th>%</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>28</td>
+<td>24.6%</td>
+<td>Non-informative for OHS</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>12</td>
+<td>10.5%</td>
+<td>Mentions hazard, no workplace context</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td>27</td>
+<td>23.7%</td>
+<td>Occupational context present</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td>24</td>
+<td>21.1%</td>
+<td>Exposure measurement reported</td>
+</tr>
+<tr class="odd">
+<td>4</td>
+<td>20</td>
+<td>17.5%</td>
+<td>Worker exposure with result</td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td>3</td>
+<td>2.6%</td>
+<td>Complete: exposure + population + method + prevention</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Mean ASS = 2.04/5</strong>. Only 3 abstracts (2.6%) contain
+complete preventive information. Nearly one quarter (24.6%) contain no
+OHS-useful information at all. This quantifies the practical gap that
+practitioners face when consulting the primary literature.</p>
+</div>
+<div id="bridge-article-detection" class="section level2" number="7.2">
+<h2><span class="header-section-number">7.2</span> Bridge article
+detection</h2>
+<div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" tabindex="-1"></a>mx <span class="ot">&lt;-</span> <span class="fu">orm_bridge</span>(result<span class="sc">$</span>mx, <span class="at">verbose =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
+<p><strong>Bridge classification:</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Type</th>
+<th>N</th>
+<th>%</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Strong bridge (score 4-5)</td>
+<td>22</td>
+<td>19.3%</td>
+</tr>
+<tr class="even">
+<td>Partial bridge (score 3)</td>
+<td>4</td>
+<td>3.5%</td>
+</tr>
+<tr class="odd">
+<td>Technical study</td>
+<td>88</td>
+<td>77.2%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>77.2% of studies are purely technical</strong> – they do not
+simultaneously address workers, exposure measurement, AND preventive
+recommendations. Only 22 studies (19.3%) qualify as strong bridges
+between technical science and applied OHS prevention.</p>
+</div>
+<div id="priority-reading-ranking" class="section level2" number="7.3">
+<h2><span class="header-section-number">7.3</span> Priority reading
+ranking</h2>
+<div class="sourceCode" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" tabindex="-1"></a>ranking <span class="ot">&lt;-</span> <span class="fu">orm_ranking</span>(result<span class="sc">$</span>mx, <span class="at">top_n =</span> <span class="dv">10</span>, <span class="at">lang =</span> <span class="st">&quot;en&quot;</span>)</span>
+<span id="cb15-2"><a href="#cb15-2" tabindex="-1"></a><span class="fu">print</span>(ranking)</span></code></pre></div>
+<p>The top-ranked article (<em>Additive Manufacturing for Occupational
+Hygiene</em>, Stefaniak et al. 2021) achieves a perfect bridge score of
+5/5 and ASS of 5/5, with a combined priority score of 21. This is the
+single most valuable article for a practitioner entering this field.</p>
+<hr />
+</div>
+</div>
+<div id="step-6-practitioner-outputs" class="section level1" number="8">
+<h1><span class="header-section-number">8</span> Step 6: Practitioner
+outputs</h1>
+<div id="risk-sheet" class="section level2" number="8.1">
+<h2><span class="header-section-number">8.1</span> Risk sheet</h2>
+<p>The <code>orm_risk_sheet()</code> function generates a structured,
+actionable risk sheet for OHS practitioners. It is regulation-neutral
+(applicable globally) and includes the traffic-light priority
+classification:</p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" tabindex="-1"></a><span class="fu">orm_risk_sheet</span>(result,</span>
+<span id="cb16-2"><a href="#cb16-2" tabindex="-1"></a>  <span class="at">topic           =</span> <span class="st">&quot;Metal additive manufacturing&quot;</span>,</span>
+<span id="cb16-3"><a href="#cb16-3" tabindex="-1"></a>  <span class="at">search_strategy =</span> <span class="st">&quot;Systematic search in WoS and Scopus (2015-2026).&quot;</span>,</span>
+<span id="cb16-4"><a href="#cb16-4" tabindex="-1"></a>  <span class="at">out_dir         =</span> <span class="st">&quot;outputs/&quot;</span>,</span>
+<span id="cb16-5"><a href="#cb16-5" tabindex="-1"></a>  <span class="at">lang            =</span> <span class="st">&quot;en&quot;</span></span>
+<span id="cb16-6"><a href="#cb16-6" tabindex="-1"></a>)</span></code></pre></div>
+<p>The risk sheet:</p>
+<ul>
+<li>Separates <strong>context categories</strong> (RCS &gt; 15, dominant
+topic) from actual <strong>risk categories</strong></li>
+<li>Classifies each risk as <strong>RED</strong> (critical gap),
+<strong>AMBER</strong> (attention), <strong>GREEN</strong> (reasonable
+coverage), or <strong>GREY</strong> (insufficient evidence)</li>
+<li>Includes a full <strong>methodological section</strong> with WRDI
+definition, extraction method, deduplication statistics, and
+limitations</li>
+</ul>
+</div>
+<div id="guided-extraction-matrix" class="section level2" number="8.2">
+<h2><span class="header-section-number">8.2</span> Guided extraction
+matrix</h2>
+<p>For systematic reviewers, <code>orm_extraction_matrix()</code>
+generates a pre-filled CSV template ready for full-text review:</p>
+<div class="sourceCode" id="cb17"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" tabindex="-1"></a><span class="fu">orm_extraction_matrix</span>(result<span class="sc">$</span>mx, result,</span>
+<span id="cb17-2"><a href="#cb17-2" tabindex="-1"></a>  <span class="at">top_n   =</span> <span class="dv">20</span>,</span>
+<span id="cb17-3"><a href="#cb17-3" tabindex="-1"></a>  <span class="at">out_dir =</span> <span class="st">&quot;outputs/&quot;</span>,</span>
+<span id="cb17-4"><a href="#cb17-4" tabindex="-1"></a>  <span class="at">lang    =</span> <span class="st">&quot;en&quot;</span></span>
+<span id="cb17-5"><a href="#cb17-5" tabindex="-1"></a>)</span></code></pre></div>
+<p>The matrix pre-fills bibliographic data, ORISMA scores, auto-detected
+technology, and risk categories. Reviewers only need to complete the
+PDF-dependent fields (study design, population, exposure level, main
+result, preventive recommendations).</p>
+<hr />
+</div>
+</div>
+<div id="step-7-validation" class="section level1" number="9">
+<h1><span class="header-section-number">9</span> Step 7: Validation</h1>
+<p>ORISMA’s automatic classification should be validated against manual
+review before publication. <code>orm_validate()</code> supports
+this:</p>
+<div class="sourceCode" id="cb18"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" tabindex="-1"></a><span class="co"># Step 1: Generate validation sample</span></span>
+<span id="cb18-2"><a href="#cb18-2" tabindex="-1"></a>val_path <span class="ot">&lt;-</span> <span class="fu">orm_validate</span>(result<span class="sc">$</span>mx,</span>
+<span id="cb18-3"><a href="#cb18-3" tabindex="-1"></a>  <span class="at">n_sample =</span> <span class="dv">30</span>,</span>
+<span id="cb18-4"><a href="#cb18-4" tabindex="-1"></a>  <span class="at">out_dir  =</span> <span class="st">&quot;outputs/validation/&quot;</span>,</span>
+<span id="cb18-5"><a href="#cb18-5" tabindex="-1"></a>  <span class="at">lang     =</span> <span class="st">&quot;en&quot;</span></span>
+<span id="cb18-6"><a href="#cb18-6" tabindex="-1"></a>)</span>
+<span id="cb18-7"><a href="#cb18-7" tabindex="-1"></a></span>
+<span id="cb18-8"><a href="#cb18-8" tabindex="-1"></a><span class="co"># Step 2: Open the CSV, fill in manual_* columns (0 or 1)</span></span>
+<span id="cb18-9"><a href="#cb18-9" tabindex="-1"></a><span class="co"># Step 3: Compute Cohen&#39;s Kappa</span></span>
+<span id="cb18-10"><a href="#cb18-10" tabindex="-1"></a>kappa_results <span class="ot">&lt;-</span> <span class="fu">orm_validate</span>(result<span class="sc">$</span>mx,</span>
+<span id="cb18-11"><a href="#cb18-11" tabindex="-1"></a>  <span class="at">validation_file =</span> val_path,</span>
+<span id="cb18-12"><a href="#cb18-12" tabindex="-1"></a>  <span class="at">out_dir         =</span> <span class="st">&quot;outputs/validation/&quot;</span>,</span>
+<span id="cb18-13"><a href="#cb18-13" tabindex="-1"></a>  <span class="at">lang            =</span> <span class="st">&quot;en&quot;</span></span>
+<span id="cb18-14"><a href="#cb18-14" tabindex="-1"></a>)</span>
+<span id="cb18-15"><a href="#cb18-15" tabindex="-1"></a><span class="fu">print</span>(kappa_results)</span></code></pre></div>
+<p>A Kappa &gt;= 0.7 is considered acceptable for publication in
+high-impact OHS journals.</p>
+<hr />
+</div>
+<div id="summary-of-results" class="section level1" number="10">
+<h1><span class="header-section-number">10</span> Summary of
+results</h1>
+<p>The ORISMA analysis of 114 unique studies on occupational health in
+metal additive manufacturing reveals:</p>
+<ol style="list-style-type: decimal">
+<li><p><strong>High technical-preventive disconnection</strong> (WRDI =
+0.61): 60.5% of studies lack direct worker exposure data. The evidence
+base is predominantly technical.</p></li>
+<li><p><strong>Extreme category saturation</strong>: Chemical agents
+(RCS = 13.0) and the AM technology context (RCS = 24.1) dominate the
+literature. Safety, ergonomic, and psychosocial risks are virtually
+absent.</p></li>
+<li><p><strong>Critical material gap</strong>: Titanium (MGP = 45.3) is
+the most hazardous and least-studied material. A priority target for
+future research.</p></li>
+<li><p><strong>Low abstract informativeness</strong> (mean ASS =
+2.04/5): Most abstracts describe technical processes without conveying
+worker exposure data. Only 2.6% of abstracts are fully informative for
+OHS practitioners.</p></li>
+<li><p><strong>Few bridge articles</strong> (22/114, 19.3%): Only one in
+five studies connects technical characterisation with real worker data
+and preventive recommendations.</p></li>
+</ol>
+<p>These findings demonstrate both the utility of ORISMA for rapid
+evidence mapping and the significant methodological gap in the
+occupational health literature on metal AM.</p>
+<hr />
+</div>
+<div id="session-information" class="section level1" number="11">
+<h1><span class="header-section-number">11</span> Session
+information</h1>
+<div class="sourceCode" id="cb19"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" tabindex="-1"></a><span class="fu">sessionInfo</span>()</span></code></pre></div>
+<hr />
+</div>
+<div id="references" class="section level1" number="12">
+<h1><span class="header-section-number">12</span> References</h1>
+<p>Aguilar-Elena, R. &amp; Delgado-Garcia, A. (2025). <em>Mapping the
+Safety Landscape of Emerging Technologies: A Bibliometric Analysis of
+Occupational Risks in Metal Additive Manufacturing</em>. [Under
+review]</p>
+<p>International Organization for Standardization. (2018). <em>ISO
+45001:2018 Occupational health and safety management systems –
+Requirements with guidance for use</em>. ISO.</p>
+<p>National Institute for Safety and Health at Work (INSST). (2023).
+<em>Clasificacion de los accidentes de trabajo por forma/contacto</em>.
+Ministerio de Trabajo y Economia Social, Spain.</p>
+<p>National Institute for Occupational Safety and Health (NIOSH).
+(2023). <em>NIOSH Pocket Guide to Chemical Hazards</em>. CDC/NIOSH.</p>
+<p>European Agency for Safety and Health at Work (EU-OSHA). (2023).
+<em>Foresight on new and emerging occupational safety and health
+risks</em>. EU-OSHA.</p>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
